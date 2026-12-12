@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GeoMorph — ქართული მორფოლოგიური ანალიზი</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div>
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='images/G.png') }}"
+                 alt="G"
+                 class="logo-letter">
+            <span>eoMorph</span>
+        </div>
+
+        <div class="subtitle">
+            ქართული ენის მორფოლოგიური ანალიზი
+        </div>
+
+    </div>
+</header>
+
+
+<main>
+
+    <div class="page-layout">
+
+        <!-- მარცხენა მხარე — ხელნაწერების ფოტოები -->
+
+        <aside class="manuscript-gallery">
+
+            <h3>ქართული ხელნაწერები</h3>
+            <p class="gallery-subtitle">GEORGIAN HERITAGE</p>
+
+            {% for i in range(1, 11) %}
+
+                <div class="manuscript-frame">
+
+                    <img
+                        src="{{ url_for('static', filename='manuscripts/manuscript' ~ i ~ '.jpg') }}"
+                        alt="ქართული ისტორიული ხელნაწერი {{ i }}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+            {% endfor %}
+
+        </aside>
+
+
+        <!-- მარჯვენა მხარე — საიტის ძირითადი ნაწილი -->
+
+        <div class="main-content">
+
+
+            <!-- GeoMorph-ის შესახებ -->
+
+            <div class="about-geomorph">
+
+                <span class="info-label">
+                    ABOUT THE PROJECT
+                </span>
+
+                <h3 class="about-title">
+
+                    <img
+                        src="{{ url_for('static', filename='images/G.png') }}"
+                        alt="G"
+                        class="about-letter"
+                    >
+
+                    <span>eoMorph</span>
+
+                </h3>
+
+                <p>
+                    GeoMorph არის ქართული ენის მორფოლოგიური
+                    ანალიზის პროტოტიპი, რომლის მიზანია
+                    ქართული სიტყვების გრამატიკული მახასიათებლების
+                    ავტომატური განსაზღვრა და მათი სტრუქტურირებული
+                    წარმოდგენა.
+                </p>
+
+                <p>
+                    პროექტი ეფუძნება წესებზე დაფუძნებულ
+                    მორფოლოგიურ ანალიზს. მისი შემდგომი განვითარების
+                    მიმართულებებია მორფემული ანალიზი, ზმნის
+                    ფორმების უფრო ღრმა დამუშავება და ქართული
+                    ტექსტის ენობრივი ანალიზის შესაძლებლობების
+                    გაფართოება.
+                </p>
+
+            </div>
+
+
+            <!-- მთავარი შესავალი -->
+
+            <section class="intro">
+
+                <h1 class="main-title">
+
+                    <img
+                        src="{{ url_for('static', filename='images/q.png') }}"
+                        alt="ქ"
+                        class="title-letter"
+                    >
+
+                    <span>ართული სიტყვის მორფოლოგიური ანალიზი</span>
+
+                </h1>
+
+                <p>
+                    შეიყვანეთ ქართული სიტყვა
+                </p>
+
+            </section>
+
+
+            <!-- სიტყვის ანალიზატორი -->
+
+            <section class="analyzer">
+
+                <form method="POST" id="analyze-form">
+
+                    <label for="word">
+                        შეიყვანეთ სიტყვა
+                    </label>
+
+                    <input
+                        type="text"
+                        id="word"
+                        name="word"
+                        value="{{ word }}"
+                        placeholder="მაგალითად: წიგნებმა"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit">
+                        სიტყვის გაანალიზება
+                    </button>
+
+                </form>
+
+
+                <!-- ანალიზის შედეგები -->
+
+                <div id="result-container">
+
+                    {% include "_results.html" %}
+
+                </div>
+
+            </section>
+
+
+            <!-- მორფოლოგიური წესების ინფორმაცია -->
+
+            <section class="database-info">
+
+                <p>
+                    მორფოლოგიური წესების რაოდენობა:
+                    <strong>{{ rule_count }}</strong>
+                </p>
+
+            </section>
+
+
+            <!-- მორფოლოგიის შესახებ -->
+
+            <section class="morphology-info">
+
+                <div class="info-heading">
+
+                    <span class="info-label">
+                        LINGUISTICS / 01
+                    </span>
+
+                    <h2>მორფოლოგიის შესახებ</h2>
+
+                </div>
+
+
+                <div class="morphology-intro">
+
+                    <h3>რა არის მორფოლოგია?</h3>
+
+                    <p>
+                        მორფოლოგია ენათმეცნიერების დარგია,
+                        რომელიც შეისწავლის სიტყვების აგებულებას,
+                        ფორმებს, წარმოქმნასა და გრამატიკულ
+                        ცვლილებებს.
+                    </p>
+
+                    <p>
+                        მორფოლოგია გვიხსნის, როგორ არის აგებული
+                        სიტყვა, როგორ იცვლება მისი ფორმა და
+                        რა გრამატიკულ მნიშვნელობას გამოხატავს იგი.
+                    </p>
+
+                </div>
+
+
+                <h3 class="info-section-title">
+                    რას შეისწავლის მორფოლოგია?
+                </h3>
+
+
+                <div class="morphology-grid">
+
+
+                    <!-- 01 -->
+
+                    <div class="morphology-card">
+
+                        <span class="card-number">01</span>
+
+                        <h3>მეტყველების ნაწილები</h3>
+
+                        <p>
+                            სიტყვების გრამატიკული ჯგუფები:
+                        </p>
+
+                        <ul>
+                            <li>არსებითი სახელი</li>
+                            <li>ზმნა</li>
+                            <li>ზედსართავი სახელი</li>
+                            <li>ზმნიზედა</li>
+                            <li>ნაცვალსახელი</li>
+                            <li>რიცხვითი სახელი</li>
+                        </ul>
+
+                    </div>
+
+
+                    <!-- 02 -->
+
+                    <div class="morphology-card">
+
+                        <span class="card-number">02</span>
+
+                        <h3>რიცხვი</h3>
+
+                        <p>
+                            სიტყვის მხოლობით და მრავლობით ფორმებს.
+                        </p>
+
+                        <div class="example-code">
+
+                            <span>მხოლობითი</span>
+                            წიგნი
+
+                            <span>მრავლობითი</span>
+                            წიგნები
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- 03 -->
+
+                    <div class="morphology-card">
+
+                        <span class="card-number">03</span>
+
+                        <h3>ბრუნება</h3>
+
+                        <p>
+                            არსებითი სახელის ბრუნვის ფორმებს:
+                        </p>
+
+                        <ul>
+                            <li>სახელობითი</li>
+                            <li>მოთხრობითი</li>
+                            <li>მიცემითი</li>
+                            <li>ნათესაობითი</li>
+                            <li>მოქმედებითი</li>
+                            <li>ვითარებითი</li>
+                            <li>წოდებითი</li>
+                        </ul>
+
+                    </div>
+
+
+                    <!-- 04 -->
+
+                    <div class="morphology-card">
+
+                        <span class="card-number">04</span>
+
+                        <h3>ზმნის გრამატიკული ფორმები</h3>
+
+                        <p>
+                            ზმნის გრამატიკულ მახასიათებლებს:
+                        </p>
+
+                        <ul>
+                            <li>პირი</li>
+                            <li>რიცხვი</li>
+                            <li>დრო</li>
+                            <li>კილო</li>
+                        </ul>
+
+                    </div>
+
+
+                    <!-- 05 -->
+
+                    <div class="morphology-card">
+
+                        <span class="card-number">05</span>
+
+                        <h3>მორფემები</h3>
+
+                        <p>
+                            მორფემა სიტყვის უმცირესი მნიშვნელობის
+                            მქონე ნაწილია.
+                        </p>
+
+                        <p>
+                            მორფემული ანალიზი შეისწავლის,
+                            რა ნაწილებისგან შედგება სიტყვა და
+                            რა ფუნქცია აქვს თითოეულ მათგანს.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- ანალიზის სახეები -->
+
+                <div class="analysis-types">
+
+                    <h3>ანალიზის სახეები</h3>
+
+
+                    <div class="type-item">
+
+                        <div class="type-icon">01</div>
+
+                        <div>
+
+                            <h4>მორფოლოგიური ანალიზი</h4>
+
+                            <p>
+                                ადგენს სიტყვის გრამატიკულ
+                                მახასიათებლებს, როგორიცაა
+                                მეტყველების ნაწილი, რიცხვი,
+                                ბრუნვა და დრო.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="type-item">
+
+                        <div class="type-icon">02</div>
+
+                        <div>
+
+                            <h4>მორფემული ანალიზი</h4>
+
+                            <p>
+                                იკვლევს სიტყვის შემადგენელ
+                                ნაწილებს — ფუძესა და აფიქსებს.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+        </div>
+        <!-- main-content დასრულდა -->
+
+    </div>
+    <!-- page-layout დასრულდა -->
+
+</main>
+
+
+<footer>
+
+    <p>
+        GeoMorph | Georgian Morphology Analyzer | NLP Project
+    </p>
+
+</footer>
+
+
+<!-- AJAX — სიტყვის ანალიზი გვერდის გადატვირთვის გარეშე -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("analyze-form");
+
+    const resultContainer =
+        document.getElementById("result-container");
+
+    const submitButton =
+        form.querySelector("button");
+
+    form.addEventListener("submit", async function (event) {
+
+        // გვერდის თავიდან ჩატვირთვის შეჩერება
+        event.preventDefault();
+
+        const originalText = submitButton.textContent;
+
+        submitButton.disabled = true;
+        submitButton.textContent = "მიმდინარეობს ანალიზი...";
+
+        try {
+
+            const response = await fetch("/", {
+
+                method: "POST",
+
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                },
+
+                body: new FormData(form)
+
+            });
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "სერვერის პასუხის შეცდომა"
+                );
+
+            }
+
+            const data = await response.json();
+
+            // შედეგის იმავე გვერდზე გამოტანა
+            resultContainer.innerHTML = data.html;
+
+        } catch (error) {
+
+            resultContainer.innerHTML = `
+                <div class="result error-message">
+
+                    <h2>შეცდომა</h2>
+
+                    <p>
+                        ანალიზის შესრულება ვერ მოხერხდა.
+                        სცადეთ თავიდან.
+                    </p>
+
+                </div>
+            `;
+
+            console.error(error);
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+</html>

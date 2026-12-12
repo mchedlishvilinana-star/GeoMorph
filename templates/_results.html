@@ -1,0 +1,147 @@
+
+{% if error %}
+    <div class="result error-message">
+        <h2>ანალიზის შეტყობინება</h2>
+        <p>{{ error }}</p>
+    </div>
+{% endif %}
+
+{% if results %}
+
+    <div class="result">
+
+        <h2>ანალიზის შედეგი</h2>
+
+        <p>ნაპოვნია {{ results|length }} შესაძლო ანალიზი.</p>
+
+        {% for result in results %}
+
+            <div class="analysis-card">
+
+                <div class="word-display">
+                    <span>შეყვანილი სიტყვა</span>
+                    <h2>{{ result.word }}</h2>
+                </div>
+
+                <div class="analysis-grid">
+
+                    <div class="analysis-card">
+                        <span>საწყისი ფორმა</span>
+                        <strong>{{ result.lemma }}</strong>
+                    </div>
+
+                    <div class="analysis-card">
+                        <span>ფუძე</span>
+                        <strong>{{ result.stem }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="morpheme-analysis">
+
+                    <h3>მორფემული ანალიზი</h3>
+
+                    <div class="morpheme-word">
+
+                        {% for part in result.morpheme_details %}
+                            <span class="morpheme-chip">
+                                {{ part.form }}
+                            </span>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="morpheme-details">
+
+                        {% for part in result.morpheme_details %}
+
+                            <div class="morpheme-item">
+
+                                <div class="morpheme-symbol">
+                                    {{ part.form }}
+                                </div>
+
+                                <div class="morpheme-description">
+                                    <strong>{{ part.description }}</strong>
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <div class="grammar-section">
+
+                    <h3>გრამატიკული მახასიათებლები</h3>
+
+                    <p>
+                        <strong>მეტყველების ნაწილი:</strong>
+                        {{ result.part_of_speech }}
+                    </p>
+
+                    <p>
+                        <strong>რიცხვი:</strong>
+                        {{ result.number_name }}
+                    </p>
+
+                    {% if result.pos == "N" %}
+
+                        <p>
+                            <strong>ბრუნვა:</strong>
+                            {{ result.case_name }}
+                        </p>
+
+                    {% elif result.pos == "V" %}
+
+                        <p>
+                            <strong>პირი:</strong>
+                            {{ result.person_name }}
+                        </p>
+
+                        <p>
+                            <strong>დრო:</strong>
+                            {{ result.tense_name }}
+                        </p>
+
+                        <p>
+                            <strong>კილო:</strong>
+                            {{ result.mood_name }}
+                        </p>
+
+                        <p>
+                            <strong>გვარი:</strong>
+                            {{ result.voice_name }}
+                        </p>
+
+                        <p>
+                            <strong>ასპექტი:</strong>
+                            {{ result.aspect_name }}
+                        </p>
+
+                        <p>
+                            <strong>მწკრივი:</strong>
+                            {{ result.screeve_name }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% if result.note %}
+                    <p class="analysis-note">{{ result.note }}</p>
+                {% endif %}
+
+            </div>
+
+            {% if not loop.last %}
+                <hr>
+            {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
